@@ -4,7 +4,7 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 
 ## Estado actual
 
-Repositorio publicado en GitHub con el CI en verde. Página de inicio, `/salud`, `/docs` y `/api/version` funcionando en https://plataforma-ludica-r0im.onrender.com.
+Actividades 1 a 5 del Taller 8 están completadas: especificación del MVP, modelos y conexión DB, pruebas de aceptación, API de actividades y carga de contenido inicial. La carga inicial de Geografía de Colombia y Memoria de parejas está verificada y no duplica datos al ejecutarse más de una vez. `python -m pytest -v` pasa todas las pruebas y `ruff check .` termina con `All checks passed!`. La página de inicio, `/salud`, `/docs` y `/api/version` funcionan en https://plataforma-ludica-r0im.onrender.com.
 
 ## Decisiones
 
@@ -15,4 +15,4 @@ Repositorio publicado en GitHub con el CI en verde. Página de inicio, `/salud`,
 
 ## Siguiente paso
 
-Desarrollar la lógica de negocio de la mecánica Memoria de parejas para el curso Geografía de Colombia en `app/servicios/`.
+Taller 9: implementar el tablero de 6 parejas (12 cartas) y el contador de fallos por niño para la mecánica Memoria de parejas.

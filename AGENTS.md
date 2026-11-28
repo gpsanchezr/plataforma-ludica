@@ -45,4 +45,7 @@ Roles: docente y niño. El niño entra con código de clase y avatar, sin correo
 
 ## Lecciones aprendidas
 
-Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.
+- En las rutas FastAPI, inyectar sesiones con `Annotated[Session, Depends(obtener_sesion)]`; usar `Depends` como valor por defecto activa la regla B008 de Ruff.
+- Los archivos de `tests/` son el contrato: no modificarlos para hacer pasar las pruebas. Ejecutar la suite completa y Ruff después de los cambios.
+- La carga inicial debe ejecutarse después de `crear_tablas()` en el `lifespan`, usar la sesión recibida y comprobar primero si existe alguna `Clase` para evitar duplicados.
+- Para Memoria de parejas, cada pregunta representa la pareja formada por su enunciado y `respuesta_correcta`; las opciones deben incluir la respuesta correcta y distractores.
