@@ -35,13 +35,28 @@ def _obtener_preguntas(sesion: Session, actividad_id: int) -> list[Pregunta]:
     )
 
 
-def listar_actividades(sesion: Session) -> list[dict[str, object]]:
+def listar_actividades(
+    sesion: Session, buscar: str | None = None
+) -> list[dict[str, object]]:
+    termino = buscar.strip().casefold() if buscar is not None else ""
     actividades = sesion.exec(select(Actividad).order_by(Actividad.orden)).all()
-    return [
-        _representar_actividad(actividad, _obtener_preguntas(sesion, actividad.id))
-        for actividad in actividades
-        if actividad.id is not None
-    ]
+    resultados = []
+
+    for actividad in actividades:
+        if actividad.id is None:
+            continue
+
+        preguntas = _obtener_preguntas(sesion, actividad.id)
+        if termino and not (
+            termino in actividad.titulo.casefold()
+            or termino in actividad.descripcion.casefold()
+            or any(termino in pregunta.enunciado.casefold() for pregunta in preguntas)
+        ):
+            continue
+
+        resultados.append(_representar_actividad(actividad, preguntas))
+
+    return resultados
 
 
 def obtener_actividad(
