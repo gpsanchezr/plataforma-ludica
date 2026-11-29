@@ -59,8 +59,9 @@ class ActividadRespuesta(BaseModel):
 @router.get("", response_model=list[ActividadRespuesta])
 def listar_actividades(
     sesion: Annotated[Session, Depends(obtener_sesion)],
+    buscar: str | None = None,
 ) -> list[dict[str, object]]:
-    return actividades.listar_actividades(sesion)
+    return actividades.listar_actividades(sesion, buscar)
 
 
 @router.post(
