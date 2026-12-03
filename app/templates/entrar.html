@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block titulo %}Entrar a la clase{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <h1>Entra a tu clase</h1>
+  <p class="subtitulo">Escribe el código que te dio tu docente.</p>
+
+  <section class="tarjeta">
+    {% if aviso %}
+    <p role="alert">{{ aviso }}</p>
+    {% endif %}
+    <form action="/entrar" method="post">
+      <label for="codigo">Código de la clase</label>
+      <input
+        id="codigo"
+        name="codigo"
+        type="text"
+        required
+        maxlength="6"
+        autocomplete="off"
+        oninput="this.value = this.value.toUpperCase()"
+      >
+      <button class="boton boton-principal" type="submit">Continuar</button>
+    </form>
+  </section>
+</main>
+{% endblock %}
