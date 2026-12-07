@@ -86,3 +86,17 @@ h1 {
 
 .ayuda { font-size: 0.95rem; }
 .pie { margin-top: 32px; font-size: 0.85rem; color: #6b5f80; }
+
+.avatar { display: block; margin: 0 auto 16px; }
+.lista-actividades { margin: 20px 0 0; padding: 0; list-style: none; }
+.lista-actividades li { padding: 16px 0; border-top: 2px solid #eee8f5; }
+.lista-actividades h3 { margin: 0 0 8px; color: var(--morado); }
+.lista-actividades p { margin: 0 0 12px; }
+.juego { margin-top: 24px; }
+.progreso { margin-top: 0; color: #6b5f80; font-weight: 700; }
+.opciones { display: grid; gap: 12px; margin: 20px 0; }
+.opcion { width: 100%; }
+.opcion:disabled { cursor: default; opacity: 0.75; }
+.retroalimentacion { min-height: 1.5em; font-weight: 700; }
+.correcto { color: #187a45; }
+.incorrecto, .error { color: #b42318; }

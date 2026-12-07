@@ -6,8 +6,10 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Form, HTTPException, Request, status
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
+from sqlmodel import select
 
 from app import proyecto
+from app.modelos import Actividad, Nino
 from app.rutas.dependencias import SesionDep
 from app.servicios import ninos
 
@@ -104,6 +106,55 @@ def procesar_seleccion(
 
     request.session["nino_id"] = resultado["id"]
     return RedirectResponse("/juego", status_code=status.HTTP_303_SEE_OTHER)
+
+
+def _nino_de_la_pagina(request: Request, sesion: SesionDep) -> Nino | None:
+    nino_id = request.session.get("nino_id")
+    if not isinstance(nino_id, int) or isinstance(nino_id, bool):
+        return None
+
+    nino = sesion.get(Nino, nino_id)
+    if nino is None:
+        request.session.pop("nino_id", None)
+    return nino
+
+
+@router.get("/juego", response_class=HTMLResponse, response_model=None)
+def pagina_juego(request: Request, sesion: SesionDep) -> HTMLResponse | RedirectResponse:
+    nino = _nino_de_la_pagina(request, sesion)
+    if nino is None:
+        return RedirectResponse("/entrar", status_code=status.HTTP_303_SEE_OTHER)
+
+    actividades = sesion.exec(select(Actividad).order_by(Actividad.orden)).all()
+    return plantillas.TemplateResponse(
+        request,
+        "juego.html",
+        {"nino": nino, "actividades": actividades},
+    )
+
+
+@router.get(
+    "/juego/{actividad_id}", response_class=HTMLResponse, response_model=None
+)
+def pagina_jugar(
+    request: Request, actividad_id: int, sesion: SesionDep
+) -> HTMLResponse | RedirectResponse:
+    nino = _nino_de_la_pagina(request, sesion)
+    if nino is None:
+        return RedirectResponse("/entrar", status_code=status.HTTP_303_SEE_OTHER)
+
+    actividad = sesion.get(Actividad, actividad_id)
+    if actividad is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Actividad no encontrada.",
+        )
+
+    return plantillas.TemplateResponse(
+        request,
+        "jugar.html",
+        {"nino": nino, "actividad": actividad},
+    )
 
 
 @router.get("/sw.js")

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ actividad.titulo }}{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado">
+    <p class="subtitulo">¡Vamos, {{ nino.alias }}!</p>
+    <h1>{{ actividad.titulo }}</h1>
+  </header>
+
+  <section
+    id="juego"
+    class="tarjeta juego"
+    data-actividad-id="{{ actividad.id }}"
+    aria-live="polite"
+  >
+    <p id="progreso" class="progreso">Cargando preguntas…</p>
+    <h2 id="enunciado"></h2>
+    <div id="opciones" class="opciones"></div>
+    <p id="retroalimentacion" class="retroalimentacion" role="status"></p>
+    <button id="siguiente" class="boton boton-principal" type="button" hidden>
+      Siguiente pregunta
+    </button>
+  </section>
+
+  <p><a class="boton" href="/juego">Volver a las actividades</a></p>
+  <script src="/static/juego.js" defer></script>
+</main>
+{% endblock %}
