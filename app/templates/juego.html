@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block titulo %}Tus actividades{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado">
+    <img
+      class="avatar"
+      src="/static/avatares/{{ nino.avatar }}.svg"
+      alt="Avatar de {{ nino.alias }}"
+      width="96"
+      height="96"
+    >
+    <h1>¡Hola, {{ nino.alias }}!</h1>
+    <p class="subtitulo">Elige una actividad para jugar.</p>
+  </header>
+
+  <section class="tarjeta">
+    <h2>Actividades de Geografía de Colombia</h2>
+    {% if actividades %}
+    <ul class="lista-actividades">
+      {% for actividad in actividades %}
+      <li>
+        <h3>{{ actividad.titulo }}</h3>
+        {% if actividad.descripcion %}
+        <p>{{ actividad.descripcion }}</p>
+        {% endif %}
+        <a class="boton boton-principal" href="/juego/{{ actividad.id }}">Jugar</a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>Pronto habrá actividades nuevas. ¡Vuelve más tarde!</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}
