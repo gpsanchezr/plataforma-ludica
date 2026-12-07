@@ -50,7 +50,7 @@ Como niño, quiero jugar con parejas de preguntas y respuestas, para practicar e
 
 - Dada una partida, cuando se muestra el tablero, entonces contiene 6 parejas (12 cartas), cada una formada por el enunciado de una pregunta y su respuesta correcta.
 - Dado el contador de fallos de una pareja para un niño, cuando se voltea una de sus cartas sin formar esa pareja, entonces el contador aumenta en 1; cuando el niño descubre la pareja al primer intento, entonces el contador disminuye en 1 sin bajar de 0.
-- Dadas las parejas registradas para un niño, cuando comienza la siguiente partida, entonces se usan las 6 con más fallos y, en caso de empate, se priorizan en el orden en que fueron creadas.
+- Dadas las parejas registradas para un niño, cuando comienza la siguiente partida, entonces se usan las 6 con más fallos (repitiendo hasta 3 parejas con fallos mayor a 0) y, en caso de empate, se priorizan en el orden en que fueron creadas.
 
 ### H6. El docente consulta el progreso de cada niño.
 
