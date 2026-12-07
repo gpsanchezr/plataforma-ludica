@@ -1,5 +1,7 @@
 """Punto de entrada de la aplicación FastAPI."""
 
+import os
+import secrets
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -7,11 +9,12 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from sqlmodel import Session
+from starlette.middleware.sessions import SessionMiddleware
 
 from app import proyecto
 from app.datos_iniciales import cargar_datos_iniciales
 from app.db import crear_tablas, motor
-from app.rutas import actividades, api, paginas
+from app.rutas import actividades, api, ninos, paginas
 
 CARPETA_APP = Path(__file__).resolve().parent
 
@@ -31,7 +34,13 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=os.getenv("SECRET_KEY") or secrets.token_urlsafe(32),
+)
+
 app.mount("/static", StaticFiles(directory=CARPETA_APP / "static"), name="static")
 app.include_router(paginas.router)
 app.include_router(api.router)
 app.include_router(actividades.router)
+app.include_router(ninos.router)
