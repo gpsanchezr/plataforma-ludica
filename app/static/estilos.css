@@ -97,6 +97,31 @@ h1 {
 .opciones { display: grid; gap: 12px; margin: 20px 0; }
 .opcion { width: 100%; }
 .opcion:disabled { cursor: default; opacity: 0.75; }
+.tablero {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+.carta {
+  min-height: 100px;
+  padding: 10px 6px;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+  border-radius: 14px;
+  background: var(--morado);
+  color: #fff;
+}
+.carta.revelada, .carta.resuelta {
+  background: #fff;
+  color: var(--texto);
+  border-color: var(--turquesa);
+}
+.carta.resuelta { cursor: default; opacity: 0.8; }
 .retroalimentacion { min-height: 1.5em; font-weight: 700; }
 .correcto { color: #187a45; }
 .incorrecto, .error { color: #b42318; }
+
+@media (max-width: 380px) {
+  .tablero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

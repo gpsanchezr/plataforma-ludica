@@ -17,7 +17,12 @@ Los 6 avatares se identifican con estos valores, que se guardan en el campo avat
 
 ## Regla de la mecánica Memoria de parejas
 
-- Cada pregunta es una pareja: el enunciado y la respuesta correcta son las dos cartas.
-- El tablero tiene 6 parejas, es decir, 12 cartas.
+- Cada pregunta es una pareja: el enunciado y la respuesta correcta son las dos cartas. Las opciones de la pregunta son la respuesta correcta y 2 distractores, como exige el contrato de datos; el tablero solo usa el enunciado y la respuesta correcta.
+- Cada actividad es un tablero. El tablero contiene las parejas de esa actividad: con el contenido inicial, 5 parejas, es decir, 10 cartas.
 - Cada pareja tiene un contador de fallos por niño. Suma 1 cada vez que se voltea una de sus cartas sin formar la pareja. Resta 1, sin bajar de 0, cada vez que se descubre al primer intento.
-- La siguiente partida usa las 6 parejas con más fallos. Si hay empate, se toman en el orden en que se crearon.
+- En la siguiente partida de la misma actividad, el tablero repite hasta 3 parejas con fallos: las de más fallos y, si hay empate, las que se crearon primero. Una pareja sin fallos no se repite.
+- Al terminar el tablero se registra un intento de la actividad: los aciertos son las parejas descubiertas al primer intento y el total es el número de parejas del tablero.
+
+## Aclaración del cliente (taller 9)
+
+La versión anterior de esta regla pedía un tablero de 6 parejas tomadas de todo el curso. Esa forma no permite registrar el intento de una actividad, que es lo que usan el reporte del docente y el contrato de datos. El cliente aprobó la regla que aparece arriba, en la que cada actividad es un tablero y las parejas falladas se repiten. Esta versión reemplaza a la del taller 8.

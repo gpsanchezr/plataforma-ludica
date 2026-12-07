@@ -6,7 +6,7 @@ from collections.abc import Generator
 from sqlalchemy.engine import Engine
 from sqlmodel import Session, SQLModel, create_engine
 
-from app.modelos import Actividad, Clase, Intento, Nino, Pregunta  # noqa: F401
+from app.modelos import Actividad, Clase, FalloPareja, Intento, Nino, Pregunta  # noqa: F401
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./plataforma.db")
 argumentos_conexion = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}

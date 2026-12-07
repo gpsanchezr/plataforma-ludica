@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import JSON, Column, DateTime
+from sqlalchemy import JSON, CheckConstraint, Column, DateTime, UniqueConstraint
 from sqlmodel import Field, SQLModel
 
 
@@ -42,3 +42,15 @@ class Intento(SQLModel, table=True):
     total: int
     duracion_segundos: int
     fecha: datetime = Field(sa_column=Column(DateTime))
+
+
+class FalloPareja(SQLModel, table=True):
+    __table_args__ = (
+        UniqueConstraint("nino_id", "pregunta_id", name="uq_fallo_nino_pregunta"),
+        CheckConstraint("fallos >= 0", name="ck_fallo_no_negativo"),
+    )
+
+    id: int | None = Field(default=None, primary_key=True)
+    nino_id: int = Field(foreign_key="nino.id")
+    pregunta_id: int = Field(foreign_key="pregunta.id")
+    fallos: int = Field(default=0)
