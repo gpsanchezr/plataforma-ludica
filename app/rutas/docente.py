@@ -1,5 +1,7 @@
 """Rutas de ingreso y salida del docente."""
 
+import csv
+import io
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
@@ -62,6 +64,41 @@ def consultar_reporte(
     alias: str | None = None,
 ) -> list[dict[str, int | str]]:
     return obtener_reporte(sesion, alias)
+
+
+@router_paginas.get("/docente/reporte.csv")
+def descargar_reporte_csv(
+    sesion: SesionDep,
+    docente: Annotated[Docente, Depends(docente_actual)],
+    alias: str | None = None,
+) -> Response:
+    filas = obtener_reporte(sesion, alias)
+    contenido = io.StringIO(newline="")
+    escritor = csv.writer(contenido)
+    escritor.writerow(
+        [
+            "alias",
+            "intentos",
+            "actividades_completadas",
+            "tiempo_minutos",
+            "parejas_con_fallos",
+        ]
+    )
+    for fila in filas:
+        escritor.writerow(
+            [
+                fila["alias"],
+                fila["intentos"],
+                fila["actividades_completadas"],
+                f'{fila["tiempo_juego_segundos"] / 60:.1f}',
+                fila["parejas_con_fallos"],
+            ]
+        )
+    return Response(
+        content=contenido.getvalue(),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="reporte.csv"'},
+    )
 
 
 @router_paginas.post("/docente/salir")
