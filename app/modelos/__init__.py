@@ -12,6 +12,12 @@ class Clase(SQLModel, table=True):
     codigo: str = Field(min_length=6, max_length=6, unique=True, index=True)
 
 
+class Docente(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    usuario: str = Field(unique=True, index=True)
+    hash_contrasena: str
+
+
 class Nino(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     alias: str

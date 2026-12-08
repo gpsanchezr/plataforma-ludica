@@ -122,6 +122,18 @@ h1 {
 .correcto { color: #187a45; }
 .incorrecto, .error { color: #b42318; }
 
+.formulario { display: grid; gap: 14px; margin-top: 20px; text-align: left; }
+.campo { display: grid; gap: 6px; font-weight: 700; }
+.campo input {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--texto);
+  background: #fff;
+  border: 2px solid #a99bb9;
+  border-radius: 12px;
+}
+
 @media (max-width: 380px) {
   .tablero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
