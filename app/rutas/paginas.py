@@ -44,6 +44,15 @@ def pagina_entrada(
     )
 
 
+@router.get("/docente/ingreso", response_class=HTMLResponse)
+def pagina_ingreso_docente(request: Request) -> HTMLResponse:
+    return plantillas.TemplateResponse(
+        request,
+        "docente_ingreso.html",
+        {"aviso": None},
+    )
+
+
 @router.post("/entrar")
 def enviar_codigo(
     codigo: Annotated[str, Form()],

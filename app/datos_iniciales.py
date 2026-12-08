@@ -1,12 +1,19 @@
 """Contenido inicial del curso de Geografía de Colombia."""
 
+import os
+
 from sqlmodel import Session, select
 
 from app.modelos import Actividad, Clase, Nino, Pregunta
+from app.servicios.docentes import crear_docente
 
 
 def cargar_datos_iniciales(sesion: Session) -> None:
     """Carga la clase de ejemplo y sus actividades solo si aún no hay clases."""
+    contrasena_docente = os.getenv("DOCENTE_CONTRASENA")
+    if contrasena_docente:
+        crear_docente(sesion, "docente", contrasena_docente)
+
     if sesion.exec(select(Clase)).first() is not None:
         return
 

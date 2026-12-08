@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block titulo %}Ingreso docente{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <div class="logo" aria-hidden="true">★</div>
+  <h1>Ingreso del docente</h1>
+  <p class="subtitulo">Administra las actividades del curso.</p>
+
+  <section class="tarjeta">
+    <p id="aviso" class="ayuda error" role="alert" hidden></p>
+    <form id="formulario-docente" class="formulario">
+      <label class="campo" for="usuario">
+        Usuario
+        <input id="usuario" name="usuario" type="text" autocomplete="username" required>
+      </label>
+      <label class="campo" for="contrasena">
+        Contraseña
+        <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="boton boton-principal" type="submit">Ingresar</button>
+    </form>
+  </section>
+</main>
+
+<script>
+  const formulario = document.querySelector("#formulario-docente");
+  const aviso = document.querySelector("#aviso");
+
+  formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    aviso.hidden = true;
+    const datos = Object.fromEntries(new FormData(formulario));
+    const respuesta = await fetch("/api/docente/ingreso", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(datos),
+    });
+
+    if (respuesta.ok) {
+      window.location.href = "/";
+      return;
+    }
+
+    aviso.textContent = "Usuario o contraseña incorrectos.";
+    aviso.hidden = false;
+  });
+</script>
+{% endblock %}
