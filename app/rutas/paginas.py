@@ -9,9 +9,10 @@ from fastapi.templating import Jinja2Templates
 from sqlmodel import select
 
 from app import proyecto
-from app.modelos import Actividad, Nino
+from app.modelos import Actividad, Docente, Nino
 from app.rutas.dependencias import SesionDep
 from app.servicios import ninos
+from app.servicios.reporte import obtener_reporte
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
 plantillas = Jinja2Templates(directory=CARPETA_APP / "templates")
@@ -50,6 +51,36 @@ def pagina_ingreso_docente(request: Request) -> HTMLResponse:
         request,
         "docente_ingreso.html",
         {"aviso": None},
+    )
+
+
+@router.get("/docente/reporte", response_class=HTMLResponse, response_model=None)
+def pagina_reporte(
+    request: Request,
+    sesion: SesionDep,
+    alias: str | None = None,
+) -> HTMLResponse | RedirectResponse:
+    docente_id = request.session.get("docente_id")
+    if not isinstance(docente_id, int) or isinstance(docente_id, bool):
+        return RedirectResponse(
+            "/docente/ingreso", status_code=status.HTTP_303_SEE_OTHER
+        )
+
+    docente = sesion.get(Docente, docente_id)
+    if docente is None:
+        request.session.pop("docente_id", None)
+        return RedirectResponse(
+            "/docente/ingreso", status_code=status.HTTP_303_SEE_OTHER
+        )
+
+    return plantillas.TemplateResponse(
+        request,
+        "reporte.html",
+        {
+            "docente": docente,
+            "filas": obtener_reporte(sesion, alias),
+            "alias": alias or "",
+        },
     )
 
 

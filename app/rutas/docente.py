@@ -3,15 +3,19 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 from sqlmodel import Session
 
 from app.db import obtener_sesion
 from app.modelos import Docente
-from app.rutas.dependencias import docente_actual
+from app.rutas.dependencias import SesionDep, docente_actual
 from app.servicios.docentes import autenticar
+from app.servicios.reporte import obtener_reporte
 
 router = APIRouter(prefix="/api/docente", tags=["Docente"])
+router_reporte = APIRouter(prefix="/api", tags=["Reporte"])
+router_paginas = APIRouter()
 
 
 class DocenteEntrada(BaseModel):
@@ -49,3 +53,20 @@ def salir(request: Request) -> Response:
 @router.get("/estado", response_model=DocenteRespuesta)
 def estado(docente: Annotated[Docente, Depends(docente_actual)]) -> dict[str, str]:
     return {"usuario": docente.usuario}
+
+
+@router_reporte.get("/reporte")
+def consultar_reporte(
+    sesion: SesionDep,
+    docente: Annotated[Docente, Depends(docente_actual)],
+    alias: str | None = None,
+) -> list[dict[str, int | str]]:
+    return obtener_reporte(sesion, alias)
+
+
+@router_paginas.post("/docente/salir")
+def salir_pagina(request: Request) -> RedirectResponse:
+    request.session.pop("docente_id", None)
+    return RedirectResponse(
+        "/docente/ingreso", status_code=status.HTTP_303_SEE_OTHER
+    )

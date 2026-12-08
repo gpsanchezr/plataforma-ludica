@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block titulo %}Reporte de progreso{% endblock %}
+
+{% block contenido %}
+<main class="contenedor contenedor-reporte">
+  <header>
+    <h1>Progreso de los niños</h1>
+    <p class="subtitulo">Geografía de Colombia · Memoria de parejas</p>
+  </header>
+
+  <section class="tarjeta">
+    <form class="formulario formulario-busqueda" action="/docente/reporte" method="get">
+      <label class="campo" for="alias">
+        Buscar por alias
+        <input id="alias" name="alias" type="search" value="{{ alias }}" placeholder="Escribe un alias">
+      </label>
+      <button class="boton boton-principal" type="submit">Buscar</button>
+    </form>
+
+    <div class="tabla-contenedor">
+      <table class="tabla-reporte">
+        <thead>
+          <tr>
+            <th scope="col">Niño</th>
+            <th scope="col">Intentos</th>
+            <th scope="col">Actividades completadas</th>
+            <th scope="col">Tiempo (minutos)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for fila in filas %}
+          <tr>
+            <th scope="row">
+              <img
+                class="avatar avatar-reporte"
+                src="/static/avatares/{{ fila.avatar }}.svg"
+                alt=""
+                width="40"
+                height="40"
+              >
+              {{ fila.alias }}
+            </th>
+            <td>{{ fila.intentos }}</td>
+            <td>{{ fila.actividades_completadas }}</td>
+            <td>{{ "%.1f"|format(fila.tiempo_juego_segundos / 60) }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="4">No hay niños que coincidan con la búsqueda.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <form class="formulario formulario-salida" action="/docente/salir" method="post">
+    <button class="boton" type="submit">Cerrar sesión</button>
+  </form>
+</main>
+{% endblock %}
