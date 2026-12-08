@@ -49,3 +49,10 @@ Roles: docente y niño. El niño entra con código de clase y avatar, sin correo
 - Los archivos de `tests/` son el contrato: no modificarlos para hacer pasar las pruebas. Ejecutar la suite completa y Ruff después de los cambios.
 - La carga inicial debe ejecutarse después de `crear_tablas()` en el `lifespan`, usar la sesión recibida y comprobar primero si existe alguna `Clase` para evitar duplicados.
 - Para Memoria de parejas, cada pregunta representa la pareja formada por su enunciado y `respuesta_correcta`; las opciones deben incluir la respuesta correcta y distractores.
+- No modificar ni borrar archivos de `tests/aceptacion/`; son el contrato de aceptación.
+- El endpoint `/api/actividades/{id}/jugar` no debe exponer `respuesta_correcta`; la evaluación de respuestas ocurre por una ruta separada.
+- Mantener las sesiones firmadas mediante `SessionMiddleware` y configurar `SECRET_KEY` desde el entorno; no incluir secretos en el repositorio ni en salidas de comandos.
+- En Memoria de parejas, los fallos no pueden bajar de cero (`fallos >= 0`). Repetir como máximo tres parejas con fallos, priorizando el mayor número de fallos y usando el orden de creación para desempatar.
+- Registrar la fecha del intento como hora local de `America/Bogota` sin zona horaria en el valor guardado, usando la columna `Column(DateTime)`.
+- Proteger la contraseña docente con PBKDF2-HMAC-SHA256, 600 000 iteraciones y una sal aleatoria de 16 bytes; la contraseña inicial se obtiene de `DOCENTE_CONTRASENA`.
+- Si se ejecutan pruebas en Render, mantener la ejecución en una sesión continua hasta que termine y evitar mostrar, copiar o registrar valores de secretos.
