@@ -17,6 +17,7 @@
       </label>
       <button class="boton boton-principal" type="submit">Buscar</button>
     </form>
+    <p><a href="/docente/reporte.csv?alias={{ alias|urlencode }}">Descargar CSV</a></p>
 
     <div class="tabla-contenedor">
       <table class="tabla-reporte">
@@ -26,6 +27,7 @@
             <th scope="col">Intentos</th>
             <th scope="col">Actividades completadas</th>
             <th scope="col">Tiempo (minutos)</th>
+            <th scope="col">Parejas con fallos</th>
           </tr>
         </thead>
         <tbody>
@@ -44,10 +46,11 @@
             <td>{{ fila.intentos }}</td>
             <td>{{ fila.actividades_completadas }}</td>
             <td>{{ "%.1f"|format(fila.tiempo_juego_segundos / 60) }}</td>
+            <td>{{ fila.parejas_con_fallos }}</td>
           </tr>
           {% else %}
           <tr>
-            <td colspan="4">No hay niños que coincidan con la búsqueda.</td>
+            <td colspan="5">No hay niños que coincidan con la búsqueda.</td>
           </tr>
           {% endfor %}
         </tbody>
